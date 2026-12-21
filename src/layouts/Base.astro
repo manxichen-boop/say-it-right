@@ -1,0 +1,50 @@
+---
+const { title = 'Say It Right · 行业黑话图鉴' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="zh" data-lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <script is:inline>
+    try { const l = localStorage.getItem('lang'); if (l) document.documentElement.dataset.lang = l; } catch {}
+  </script>
+  <style is:global>
+    :root{--bg:#fafaf9;--fg:#1c1917;--muted:#78716c;--card:#fff;--line:#e7e5e4;--accent:#ea580c}
+    @media (prefers-color-scheme:dark){:root{--bg:#0c0a09;--fg:#f5f5f4;--muted:#a8a29e;--card:#1c1917;--line:#292524;--accent:#fb923c}}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"PingFang SC",sans-serif}
+    a{color:inherit}
+    .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+    header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+    header.top a{text-decoration:none;font-weight:700}
+    .langbtn{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:4px 12px;cursor:pointer}
+    html[data-lang=zh] .en{display:none} html[data-lang=en] .zh{display:none}
+    .muted{color:var(--muted)}
+    code,pre{font-family:ui-monospace,Menlo,monospace}
+    table{border-collapse:collapse;width:100%} th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href={`${base}/`}>Say It Right <span class="muted">· <span class="zh">行业黑话图鉴</span><span class="en">Jargon for the AI era</span></span></a>
+      <button class="langbtn" id="lang">中 / EN</button>
+    </header>
+    <slot />
+    <footer class="muted" style="padding:40px 0;font-size:14px">
+      <span class="zh">开源项目，欢迎提 PR 贡献你熟悉的领域。</span>
+      <span class="en">Open source. PRs for your own field are welcome.</span>
+      <a href="https://github.com/manxichen-boop/say-it-right">GitHub</a>
+    </footer>
+  </div>
+  <script is:inline>
+    document.getElementById('lang').onclick = () => {
+      const h = document.documentElement, n = h.dataset.lang === 'zh' ? 'en' : 'zh';
+      h.dataset.lang = n; h.lang = n; try { localStorage.setItem('lang', n); } catch {}
+    };
+  </script>
+</body>
+</html>

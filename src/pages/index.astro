@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { domains, label } from '../domains';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const terms = (await getCollection('terms')).sort((a, b) => a.data.term_en.localeCompare(b.data.term_en));
+const slugOf = (id: string) => id.replace(/\/index$/, '').split('/').pop()!;
+
+// 领域 → 分类 → 词条
+const tree = new Map<string, Map<string, typeof terms>>();
+for (const t of terms) {
+  const d = tree.get(t.data.domain) ?? new Map(); tree.set(t.data.domain, d);
+  const c = d.get(t.data.category) ?? []; d.set(t.data.category, c); c.push(t);
+}
+const order = Object.keys(domains);
+---
+<Base>
+  <section style="padding:56px 0 28px">
+    <h1 style="font-size:clamp(28px,5vw,44px);line-height:1.2;margin:0 0 12px">
+      <span class="zh">你不是不会做，<br/>只是不知道它叫什么。</span>
+      <span class="en">You can build it.<br/>You just don't know what it's called.</span>
+    </h1>
+    <p class="muted" style="max-width:640px">
+      <span class="zh">用大白话搜，找到行业术语，复制一句 prompt 交给 AI。</span>
+      <span class="en">Search in plain words, find the real term, copy a prompt for your AI.</span>
+    </p>
+    <input id="q" type="search" placeholder="试试：弹出来的框 / 往下滑背景不动 / jump after leaving a ledge"
+      style="width:100%;max-width:640px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:16px" />
+  </section>
+
+  {[...tree.keys()].sort((a, b) => order.indexOf(a) - order.indexOf(b)).map((d) => (
+    <section class="domain" style="margin-top:36px">
+      <h2><span class="zh">{label(d).zh}</span><span class="en">{label(d).en}</span></h2>
+      {[...tree.get(d)!.entries()].map(([c, list]) => (
+        <div class="cat">
+          <h3 class="muted" style="font-size:14px;margin:18px 0 8px;text-transform:uppercase;letter-spacing:.05em">
+            <span class="zh">{label(d, c).zh}</span><span class="en">{label(d, c).en}</span>
+          </h3>
+          <div class="grid">
+            {list.map((t) => (
+              <a class="card" href={`${base}/term/${slugOf(t.id)}/`}
+                data-search={[t.data.term_en, t.data.term_zh, ...t.data.aliases, t.data.plain_zh, t.data.plain_en].join(' ').toLowerCase()}>
+                <strong>{t.data.term_en}</strong> <span class="muted">{t.data.term_zh}</span>
+                <p class="zh">{t.data.plain_zh}</p><p class="en">{t.data.plain_en}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  ))}
+  <p id="empty" class="muted" hidden>
+    <span class="zh">没找到？换个说法试试，或者 <a href="https://github.com/manxichen-boop/say-it-right">提个 PR 把它加上</a>。</span>
+    <span class="en">Nothing yet. Try other words, or <a href="https://github.com/manxichen-boop/say-it-right">add it with a PR</a>.</span>
+  </p>
+
+  <style>
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+    .card{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;transition:border-color .15s}
+    .card:hover{border-color:var(--accent)}
+    .card p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+  </style>
+  <script is:inline>
+    const q = document.getElementById('q');
+    q.addEventListener('input', () => {
+      const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let any = false;
+      document.querySelectorAll('.card').forEach((c) => {
+        const hit = words.every((w) => c.dataset.search.includes(w));
+        c.hidden = !hit; any ||= hit;
+      });
+      document.querySelectorAll('.cat').forEach((c) => c.hidden = !c.querySelector('.card:not([hidden])'));
+      document.querySelectorAll('.domain').forEach((d) => d.hidden = !d.querySelector('.card:not([hidden])'));
+      document.getElementById('empty').hidden = any;
+    });
+  </script>
+</Base>
