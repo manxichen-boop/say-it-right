@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><style>:root{--bg:#fff;--fg:#111;--card:#fff;--muted:#e5e5e5;--sub:#666;--ac:#f5c400}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--card:#222;--muted:#333;--sub:#aaa;--ac:#ffe14d}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:15px system-ui,sans-serif}
+button{padding:8px 16px;border:0;border-radius:8px;cursor:pointer;background:var(--muted);color:var(--fg);font:inherit}
+.c{min-height:100vh;display:grid;place-items:center}
+.t{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#222;color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.3s}.t.o{opacity:1;transform:translate(-50%,0)}</style></head><body><div class="c"><button id="b"><t z="保存" e="Save"></t></button></div><div class="t" id="t"><t z="已保存" e="Saved"></t> ✓</div><script>const L=new URLSearchParams(location.search).get('lang')==='en',T=(z,e)=>L?e:z;document.documentElement.lang=L?'en':'zh';document.querySelectorAll('t').forEach(x=>x.textContent=T(x.getAttribute('z'),x.getAttribute('e')));let h;b.onclick=()=>{t.classList.add('o');clearTimeout(h);h=setTimeout(()=>t.classList.remove('o'),3000)}</script></body></html>

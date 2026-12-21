@@ -22,13 +22,15 @@
 
 ```
 src/content/terms/<domain>/<slug>/
-├── index.md        # 必须：frontmatter + 正文
-├── demo.html       # UI 类：可交互 demo（二选一）
-└── demo.gif / .mp4 # 游戏等难以交互的领域：动图或短视频（二选一，≤ 2MB）
+├── index.md        # 必须：frontmatter + 中文正文
+├── en.md           # 必须：英文正文（不需要 frontmatter）
+├── demo.html       # 推荐：UI 用可交互组件，其他领域用 canvas 画清楚的动画（二选一）
+└── demo.gif / .mp4 # 实在做不了 demo.html 时：动图或短视频（二选一，≤ 2MB）
 ```
 
 - `<slug>`：英文小写，单词用 `-` 连接，与英文术语一致，例如 `coyote-time`、`bento-grid`
 - 动手前先搜索全仓库，**确认这个词（及其别名）还不存在**
+- 如果这个词在 `src/wishlist.ts`（首页跑马灯里的"还没收录"）里，写完词条后把那一行删掉
 
 ## 3. frontmatter 字段（全部会被 schema 校验，不合格 CI 会直接失败）
 
@@ -45,6 +47,8 @@ prompt_zh: 点击「删除」时弹出一个居中的模态框，背景半透明
 prompt_en: When "Delete" is clicked, show a centered modal with a dimmed backdrop and Confirm / Cancel buttons.
 related: [drawer, toast, popover]   # 相近词的 slug
 demo: demo.html           # 或 demo.gif / demo.mp4
+phrases_zh: ["弹出来挡住页面的框", "背景变暗的弹窗"]   # 外行会怎么描述它，用于大白话搜索
+phrases_en: ["popup that blocks the page", "dark overlay dialog"]
 ---
 ```
 
@@ -54,34 +58,52 @@ demo: demo.html           # 或 demo.gif / demo.mp4
 
 1. **大白话测试**：`plain_zh` / `plain_en` 必须是**一句话**，不能出现其他未解释的术语。想象读者是你妈。
 2. **prompt 必须能直接用**：复制粘贴给 AI 就能得到正确结果。要描述一个具体场景，不要写"使用 modal 组件"这种空话。
-3. **中英文都要写**，而且英文要地道，不是中文的机翻。
-4. **相近词对比**：正文里必须有一个「和 X 有什么区别」小节，至少对比 `related` 里的一个词。
-5. **原创，不许搬运**：可以参考任何网站来决定"收录哪些词"，但**解释、例子、prompt、图片必须自己写/自己做**。禁止复制其他术语网站、文档、博客的句子或截图。拿不准就重写。
-6. **不确定就别编**：如果你不确定一个术语的准确含义或出处，在 PR 描述里写明，不要编造历史典故。
+3. **中英文都要写**，而且英文要地道，不是中文的机翻。英文界面不显示任何中文：`aliases` 里的中文别名只在中文界面显示。
+4. **phrases 写外行的话**：`phrases_zh` / `phrases_en` 各写 2～3 条"不知道这个词的人会怎么搜"，不要出现术语本身。
+5. **相近词对比**：正文里必须有一个「和 X 有什么区别」小节，至少对比 `related` 里的一个词。
+6. **原创，不许搬运**：可以参考任何网站来决定"收录哪些词"，但**解释、例子、prompt、图片必须自己写/自己做**。禁止复制其他术语网站、文档、博客的句子或截图。拿不准就重写。
+7. **不确定就别编**：如果你不确定一个术语的准确含义或出处，在 PR 描述里写明，不要编造历史典故。
 
 ## 5. demo 规则
 
+- 配色、字体、圆角照 [DESIGN.md](DESIGN.md) 来：强调色用 `--ac`（亮色 `#f5c400`，暗色 `#ffe14d`，黄底配黑字），按钮用胶囊形。
+
 - `demo.html`：**单文件、零外部依赖**（不许引 CDN、字体、图片外链），不许 `fetch`、不许访问 `localStorage`，整体 < 30KB。它会被放进沙盒 iframe 展示。
 - 支持亮色和暗色（用 `prefers-color-scheme`）。
-- demo 只演示这一个概念，越简单越好。
+- **demo 里的文字要分语言**：英文页面不能出现任何中文。页面会用 `demo.html?lang=en` 打开英文版。在 `<script>` 开头加上这一行：
+  ```js
+  const L=new URLSearchParams(location.search).get('lang')==='en',T=(z,e)=>L?e:z;document.documentElement.lang=L?'en':'zh';document.querySelectorAll('t').forEach(x=>x.textContent=T(x.getAttribute('z'),x.getAttribute('e')));
+  ```
+  HTML 里的文字写成 `<t z="删除" e="Delete"></t>`，脚本里的文字写成 `T('删除','Delete')`。不要写"删除 / Delete"这种中英混排。
+- demo 只演示这一个概念，越简单越好，要让外行一眼看懂（画真正的图形，不要用字符画）。游戏 demo 的主角用字符画的吉祥物 Marky，见 DESIGN.md。
 - GIF / 视频：自己录制或自己生成，≤ 2MB，不含任何商业游戏截图或受版权保护的角色。
 
 ## 6. 正文模板
 
+中文写在 `index.md`，英文写在 `en.md`，结构一致。英文要按英文读者的习惯重写，不要逐字翻译。
+
+`index.md` 正文：
 ```markdown
-## 它是什么 / What it is
+## 它是什么
 2～4 句话展开解释。
 
-## 什么时候用 / When to use
+## 什么时候用
 - 场景 1
-- 场景 2
 
-## 和 Drawer 有什么区别 / Modal vs Drawer
+## 和 Drawer 有什么区别
 | | Modal | Drawer |
 |---|---|---|
 | 出现位置 | 屏幕中间 | 屏幕边缘滑出 |
 
-## 常见误用 / Common mistakes（可选）
+## 常见误用（可选）
+```
+
+`en.md`：
+```markdown
+## What it is
+## When to use
+## Modal vs Drawer
+## Common mistakes (optional)
 ```
 
 ## 7. 提交前自检

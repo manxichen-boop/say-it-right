@@ -19,6 +19,7 @@ for (const domain of fs.readdirSync(root)) {
     slugs.add(slug);
     const md = path.join(tDir, 'index.md');
     if (!fs.existsSync(md)) { errors.push(`${where}: 缺少 index.md`); continue; }
+    if (!fs.existsSync(path.join(tDir, 'en.md'))) errors.push(`${where}: 缺少 en.md（英文正文）`);
     const fm = fs.readFileSync(md, 'utf8').split('---')[1] ?? '';
     const get = (k) => (fm.match(new RegExp(`^${k}:\\s*(.+)$`, 'm')) || [])[1]?.trim();
     if (get('domain') !== domain) errors.push(`${where}: domain 字段必须等于文件夹名 "${domain}"`);
@@ -36,7 +37,7 @@ for (const domain of fs.readdirSync(root)) {
         } else if (size > 2_000_000) errors.push(`${where}: ${demo} 超过 2MB`);
       }
     }
-    const related = (get('related') || '').replace(/[\[\]]/g, '').split(',').map(s => s.trim()).filter(Boolean);
+    const related = (get('related') || '').replace(/[\[\]"']/g, '').split(',').map(s => s.trim()).filter(Boolean);
     entries.push({ where, related });
   }
 }

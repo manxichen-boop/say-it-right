@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--bg:#fff;--fg:#141414;--sub:#767676;--dim:#c9c9c9;--line:#e6e6e6;--soft:#f4f4f4;--ac:#f5c400;--r:#e03e5a;--b:#2f7de1;--g:#2e9e57;--o:#ee7a1f;--p:#7a5af0;--sky:#dbeafe;--sky2:#fff3d6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f10;--fg:#efefef;--sub:#9a9a9a;--dim:#4b4b4f;--line:#2a2a2e;--soft:#1a1a1d;--ac:#ffe14d;--r:#ff6b85;--b:#62a4ff;--g:#5fd38a;--o:#ff9b4d;--p:#a58bff;--sky:#1b2a44;--sky2:#3a2a12}}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:13px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Segoe UI",system-ui,sans-serif}
+body{display:flex;flex-direction:column}
+#cap{padding:10px 16px 0;color:var(--sub);font-size:12.5px;text-align:center;min-height:1.4em}
+#v{flex:1;position:relative;min-height:0}canvas{position:absolute;inset:0;display:block}
+#ui{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:6px 10px 12px}
+button{font:inherit;font-size:12px;padding:6px 14px;border-radius:9999px;border:1px solid var(--dim);background:transparent;color:var(--fg);cursor:pointer;transition:transform .12s}
+button:active{transform:scale(.96)}button.on{background:var(--ac);border-color:var(--ac);color:#000}
+</style></head><body><div id="cap"></div><div id="v"><canvas id="c" aria-hidden="true"></canvas></div><div id="ui"></div><script>
+const L=new URLSearchParams(location.search).get('lang')==='en',T=(z,e)=>L?e:z;document.documentElement.lang=L?'en':'zh';document.querySelectorAll('t').forEach(x=>x.textContent=T(x.getAttribute('z'),x.getAttribute('e')));
+const $V=document.getElementById('v'),$U=document.getElementById('ui'),CAP=document.getElementById('cap'),cv=document.getElementById('c'),X=cv.getContext('2d');
+const LW=640,LH=300,FONT='-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Segoe UI",system-ui,sans-serif';
+let t=0,last=0,SPD=1,BASE=[1,0,0,1,0,0];const COL={};
+const loadCol=()=>{const s=getComputedStyle(document.documentElement);['bg','fg','sub','dim','line','soft','ac','r','b','g','o','p','sky','sky2'].forEach(k=>COL[k]=s.getPropertyValue('--'+k).trim())};
+const C=k=>COL[k]||k;
+const fit=()=>{const r=$V.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);const s=Math.min(r.width/LW,r.height/LH);BASE=[d*s,0,0,d*s,d*(r.width-LW*s)/2,d*(r.height-LH*s)/2]};
+const lerp=(a,b,k)=>a+(b-a)*k,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=k=>k<.5?2*k*k:1-(-2*k+2)**2/2,rnd=s=>{s=Math.sin(s*12.9898+78.233)*43758.5453;return s-Math.floor(s)};
+const R=(x,y,w,h,f,o={})=>{X.beginPath();X.roundRect(x,y,w,h,o.r??8);if(f){X.fillStyle=C(f);X.fill()}if(o.s){X.strokeStyle=C(o.s);X.lineWidth=o.lw||1.5;X.setLineDash(o.dash||[]);X.stroke();X.setLineDash([])}};
+const O=(x,y,r,f,o={})=>{X.beginPath();X.arc(x,y,Math.max(0,r),0,Math.PI*2);if(f){X.fillStyle=C(f);X.fill()}if(o.s){X.strokeStyle=C(o.s);X.lineWidth=o.lw||1.5;X.stroke()}};
+const PL=(pts,c='fg',w=2,dash)=>{X.beginPath();pts.forEach(([x,y],i)=>i?X.lineTo(x,y):X.moveTo(x,y));X.strokeStyle=C(c);X.lineWidth=w;X.lineCap='round';X.lineJoin='round';X.setLineDash(dash||[]);X.stroke();X.setLineDash([])};
+const P=(pts,f,o={})=>{X.beginPath();pts.forEach(([x,y],i)=>i?X.lineTo(x,y):X.moveTo(x,y));X.closePath();if(f){X.fillStyle=C(f);X.fill()}if(o.s){X.strokeStyle=C(o.s);X.lineWidth=o.lw||1.5;X.stroke()}};
+const Tx=(x,y,s,o={})=>{X.font=`${o.w||500} ${o.z||13}px ${FONT}`;X.fillStyle=C(o.c||'fg');X.textAlign=o.a||'left';X.textBaseline=o.bl||'middle';X.fillText(String(s),x,y);return X.measureText(String(s)).width};
+const TW=(s,z=13,w=500)=>{X.font=`${w} ${z}px ${FONT}`;return X.measureText(String(s)).width};
+const Ar=(x0,y0,x1,y1,c="fg",w=2)=>{PL([[x0,y0],[x1,y1]],c,w);const a=Math.atan2(y1-y0,x1-x0),h=7+w;P([[x1,y1],[x1-h*Math.cos(a-.45),y1-h*Math.sin(a-.45)],[x1-h*Math.cos(a+.45),y1-h*Math.sin(a+.45)]],c)};
+const Tag=(x,y,s,o={})=>{const z=o.z||12,w=TW(s,z,700)+16,h=z+10,x0=o.a==='center'?x-w/2:o.a==='right'?x-w:x;R(x0,y-h/2,w,h,o.f||'ac',{r:h/2});Tx(x0+w/2,y+.5,s,{z,w:700,a:'center',c:o.c||'#000'});return w};
+const Card=(x,y,w,h,o={})=>R(x,y,w,h,o.f||'bg',{r:o.r??10,s:o.s||'line',lw:o.lw||1.5});
+const person=(x,y,s=1,c='fg')=>{O(x,y-9*s,5*s,c);X.beginPath();X.arc(x,y+6*s,9*s,Math.PI,0);X.closePath();X.fillStyle=C(c);X.fill()};
+const pct=v=>(v*100).toFixed(v<.1&&v>0?1:0)+'%';
+const btn=(z,e,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=T(z,e);b.onclick=()=>fn(b);$U.appendChild(b);return b};
+const tog=(z,e,v,fn)=>{const set=()=>{b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)};const b=btn(z,e,()=>{v=!v;set();fn(v)});set();fn(v);return b};
+const seg=(opts,i0,fn)=>{const bs=opts.map(([z,e],i)=>btn(z,e,()=>pick(i)));const pick=i=>{bs.forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)});fn(i)};pick(i0);return bs};
+const cap=(z,e)=>CAP.textContent=T(z,e);
+const slow=()=>tog('慢放','Slow-mo',false,v=>SPD=v?.3:1);
+
+cap('护城河是别人很难复制的优势。打开护城河，对手冲过来也抢不走你的客户','A moat is an advantage others can\'t easily copy. With it on, rivals charge in but can\'t take your customers');
+let on=true,cus=24,acc=0,en=[];tog('护城河','Moat',true,v=>on=v);
+function draw(t,dt){const cx=320,cy=155;if(on){O(cx,cy,120,'sky');O(cx,cy,96,'bg')}else O(cx,cy,96,'soft');
+ R(cx-46,cy-36,92,70,'dim',{r:4});[0,1,2,3].forEach(i=>R(cx-46+i*26,cy-50,14,16,'dim',{r:2}));R(cx-12,cy+6,24,28,'fg',{r:10});
+ for(let i=0;i<cus;i++){const a=i/24*Math.PI*2;person(cx+Math.cos(a)*72,cy+Math.sin(a)*58+4,.6,'g')}
+ Tx(cx,cy-70+(on?-50:0),T('客户 ','Customers ')+cus,{a:'center',w:700});
+ acc+=dt;if(acc>1.4){acc=0;const s=rnd(t)>.5?1:-1;en.push({x:cx+s*320,s,v:0,b:0})}
+ en=en.filter(e=>{const d=Math.abs(e.x-cx);if(!e.b){e.x-=e.s*dt*120;if(on&&d<128){e.b=1}else if(!on&&d<100){e.b=2;cus=Math.max(4,cus-2)}}else e.x+=e.s*dt*(e.b==1?160:90);
+  if(Math.abs(e.x-cx)>340)return false;person(e.x,cy+8,1,'r');if(e.b==2)person(e.x+e.s*14,cy+12,.6,'g');if(e.b==1&&d<160)Tx(e.x,cy-22,'!',{a:'center',w:800,c:'r'});return true});
+ if(on&&cus<24&&rnd(Math.floor(t*2))>.9)cus++}
+
+loadCol();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',loadCol);addEventListener('resize',fit);fit();
+const loop=ts=>{const dt=Math.min(.05,(ts-(last||ts))/1000)*SPD;last=ts;t+=dt;X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,cv.width,cv.height);X.setTransform(...BASE);X.save();draw(t,dt);X.restore();requestAnimationFrame(loop)};requestAnimationFrame(loop);
+</script></body></html>

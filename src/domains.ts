@@ -20,6 +20,29 @@ export const domains: Record<string, { zh: string; en: string; categories: Recor
       mechanics: { zh: '机制', en: 'Mechanics' },
       'level-design': { zh: '关卡设计', en: 'Level Design' },
       progression: { zh: '成长与数值', en: 'Progression' },
+      genre: { zh: '类型与玩法', en: 'Genres & Play Styles' },
+      visuals: { zh: '画面与特效', en: 'Visuals & Effects' },
+      tech: { zh: '开发与技术', en: 'Dev & Tech' },
+    },
+  },
+  'ai-art': {
+    zh: 'AI 绘图 / 视频', en: 'AI Image & Video',
+    categories: {
+      shot: { zh: '镜头与构图', en: 'Shots & Composition' },
+      lighting: { zh: '光线', en: 'Lighting' },
+      style: { zh: '画风', en: 'Styles' },
+      motion: { zh: '视频运镜', en: 'Camera Motion' },
+      technique: { zh: '参数与技巧', en: 'Parameters & Techniques' },
+    },
+  },
+  business: {
+    zh: '产品 / 商业', en: 'Product & Business',
+    categories: {
+      product: { zh: '产品', en: 'Product' },
+      growth: { zh: '增长', en: 'Growth' },
+      metrics: { zh: '指标', en: 'Metrics' },
+      model: { zh: '商业模式', en: 'Business Models' },
+      process: { zh: '方法与流程', en: 'Process' },
     },
   },
 };

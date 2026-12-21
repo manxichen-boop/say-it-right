@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--bg:#fff;--fg:#141414;--sub:#767676;--dim:#c9c9c9;--line:#e6e6e6;--soft:#f4f4f4;--ac:#f5c400;--r:#e03e5a;--b:#2f7de1;--g:#2e9e57;--o:#ee7a1f;--p:#7a5af0;--sky:#dbeafe;--sky2:#fff3d6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f10;--fg:#efefef;--sub:#9a9a9a;--dim:#4b4b4f;--line:#2a2a2e;--soft:#1a1a1d;--ac:#ffe14d;--r:#ff6b85;--b:#62a4ff;--g:#5fd38a;--o:#ff9b4d;--p:#a58bff;--sky:#1b2a44;--sky2:#3a2a12}}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:13px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Segoe UI",system-ui,sans-serif}
+body{display:flex;flex-direction:column}
+#cap{padding:10px 16px 0;color:var(--sub);font-size:12.5px;text-align:center;min-height:1.4em}
+#v{flex:1;position:relative;min-height:0}canvas{position:absolute;inset:0;display:block}
+#ui{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:6px 10px 12px}
+button{font:inherit;font-size:12px;padding:6px 14px;border-radius:9999px;border:1px solid var(--dim);background:transparent;color:var(--fg);cursor:pointer;transition:transform .12s}
+button:active{transform:scale(.96)}button.on{background:var(--ac);border-color:var(--ac);color:#000}
+</style></head><body><div id="cap"></div><div id="v"><canvas id="c" aria-hidden="true"></canvas></div><div id="ui"></div><script>
+const L=new URLSearchParams(location.search).get('lang')==='en',T=(z,e)=>L?e:z;document.documentElement.lang=L?'en':'zh';document.querySelectorAll('t').forEach(x=>x.textContent=T(x.getAttribute('z'),x.getAttribute('e')));
+const $V=document.getElementById("v"),$U=document.getElementById("ui"),CAP=document.getElementById("cap"),cv=document.getElementById("c");let X=cv.getContext("2d");const withX=(c,fn)=>{const o=X;X=c;try{fn()}finally{X=o}};const off=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c};
+const LW=640,LH=300,FONT='-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Segoe UI",system-ui,sans-serif';
+let t=0,last=0,SPD=1,BASE=[1,0,0,1,0,0];const COL={};
+const loadCol=()=>{const s=getComputedStyle(document.documentElement);['bg','fg','sub','dim','line','soft','ac','r','b','g','o','p','sky','sky2'].forEach(k=>COL[k]=s.getPropertyValue('--'+k).trim())};
+const C=k=>COL[k]||k;
+const fit=()=>{const r=$V.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);const s=Math.min(r.width/LW,r.height/LH);BASE=[d*s,0,0,d*s,d*(r.width-LW*s)/2,d*(r.height-LH*s)/2]};
+const lerp=(a,b,k)=>a+(b-a)*k,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=k=>k<.5?2*k*k:1-(-2*k+2)**2/2,rnd=s=>{s=Math.sin(s*12.9898+78.233)*43758.5453;return s-Math.floor(s)};
+const R=(x,y,w,h,f,o={})=>{X.beginPath();X.roundRect(x,y,w,h,o.r??8);if(f){X.fillStyle=C(f);X.fill()}if(o.s){X.strokeStyle=C(o.s);X.lineWidth=o.lw||1.5;X.setLineDash(o.dash||[]);X.stroke();X.setLineDash([])}};
+const O=(x,y,r,f,o={})=>{X.beginPath();X.arc(x,y,Math.max(0,r),0,Math.PI*2);if(f){X.fillStyle=C(f);X.fill()}if(o.s){X.strokeStyle=C(o.s);X.lineWidth=o.lw||1.5;X.stroke()}};
+const PL=(pts,c='fg',w=2,dash)=>{X.beginPath();pts.forEach(([x,y],i)=>i?X.lineTo(x,y):X.moveTo(x,y));X.strokeStyle=C(c);X.lineWidth=w;X.lineCap='round';X.lineJoin='round';X.setLineDash(dash||[]);X.stroke();X.setLineDash([])};
+const P=(pts,f,o={})=>{X.beginPath();pts.forEach(([x,y],i)=>i?X.lineTo(x,y):X.moveTo(x,y));X.closePath();if(f){X.fillStyle=C(f);X.fill()}if(o.s){X.strokeStyle=C(o.s);X.lineWidth=o.lw||1.5;X.stroke()}};
+const Tx=(x,y,s,o={})=>{X.font=`${o.w||500} ${o.z||13}px ${FONT}`;X.fillStyle=C(o.c||'fg');X.textAlign=o.a||'left';X.textBaseline=o.bl||'middle';X.fillText(String(s),x,y);return X.measureText(String(s)).width};
+const TW=(s,z=13,w=500)=>{X.font=`${w} ${z}px ${FONT}`;return X.measureText(String(s)).width};
+const Ar=(x0,y0,x1,y1,c="fg",w=2)=>{PL([[x0,y0],[x1,y1]],c,w);const a=Math.atan2(y1-y0,x1-x0),h=7+w;P([[x1,y1],[x1-h*Math.cos(a-.45),y1-h*Math.sin(a-.45)],[x1-h*Math.cos(a+.45),y1-h*Math.sin(a+.45)]],c)};
+const Tag=(x,y,s,o={})=>{const z=o.z||12,w=TW(s,z,700)+16,h=z+10,x0=o.a==='center'?x-w/2:o.a==='right'?x-w:x;R(x0,y-h/2,w,h,o.f||'ac',{r:h/2});Tx(x0+w/2,y+.5,s,{z,w:700,a:'center',c:o.c||'#000'});return w};
+const Card=(x,y,w,h,o={})=>R(x,y,w,h,o.f||'bg',{r:o.r??10,s:o.s||'line',lw:o.lw||1.5});
+const person=(x,y,s=1,c='fg')=>{O(x,y-9*s,5*s,c);X.beginPath();X.arc(x,y+6*s,9*s,Math.PI,0);X.closePath();X.fillStyle=C(c);X.fill()};
+const pct=v=>(v*100).toFixed(v<.1&&v>0?1:0)+'%';
+const btn=(z,e,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=T(z,e);b.onclick=()=>fn(b);$U.appendChild(b);return b};
+const tog=(z,e,v,fn)=>{const set=()=>{b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)};const b=btn(z,e,()=>{v=!v;set();fn(v)});set();fn(v);return b};
+const seg=(opts,i0,fn)=>{const bs=opts.map(([z,e],i)=>btn(z,e,()=>pick(i)));const pick=i=>{bs.forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)});fn(i)};pick(i0);return bs};
+const cap=(z,e)=>CAP.textContent=T(z,e);
+const slow=()=>tog('慢放','Slow-mo',false,v=>SPD=v?.3:1);
+
+const MK=[' ___  ','|###|]','|===|','|{F}|','|___|'],MKC=[1,1,1,0,0],MKF={idle:'°ω°',happy:'^ω^',blink:'-ω-',hurt:'x_x'};
+const marky=(x,y,o={})=>{const s=o.s||1,sx=o.sx||1,sy=o.sy||1;X.save();X.translate(x,y);if(o.r)X.rotate(o.r);X.scale(s*sx,s*sy);X.globalAlpha=o.a??1;
+ X.fillStyle='rgba(0,0,0,.18)';X.beginPath();X.ellipse(0,1,14,3,0,0,Math.PI*2);X.fill();
+ const dk=matchMedia('(prefers-color-scheme: dark)').matches,bl=o.blink||((Date.now()/1000)%4<.12),fc=MKF[o.hurt?'hurt':o.happy?'happy':bl?'blink':'idle'];
+ X.font='bold 12px Menlo,Consolas,"DejaVu Sans Mono",monospace';X.textBaseline='top';X.textAlign='left';const cw=X.measureText('M').width,lh=11,x0=-2.5*cw,y0=-MK.length*lh-1;
+ const yel=o.hurt?C('r'):dk?'#ffd60a':'#c99a00',ink=o.hurt?C('r'):C('fg');
+ MK.forEach((ln,r)=>{const t=ln.replace('{F}',fc);[...t].forEach((ch,i)=>{if(ch===' ')return;const face=r===3&&i>0&&i<4;const px=x0+i*cw,py=y0+r*lh;
+  if(o.flash){X.lineWidth=3;X.strokeStyle=C('fg');X.strokeText(ch,px,py);X.fillStyle='#fff'}else X.fillStyle=MKC[r]||face?ink:yel;X.fillText(ch,px,py)})});
+ X.restore()};
+const slime=(x,y,o={})=>{const s=o.s||1,c=o.c||'#7a5af0';X.save();X.translate(x,y);X.scale(s*(o.sx||1),s*(o.sy||1));X.globalAlpha=o.a??1;X.fillStyle='rgba(0,0,0,.18)';X.beginPath();X.ellipse(0,1,15,3,0,0,Math.PI*2);X.fill();
+ X.beginPath();X.moveTo(-16,0);X.bezierCurveTo(-16,-26,16,-26,16,0);X.closePath();X.fillStyle=o.flash?'#fff':c;X.fill();X.strokeStyle='#1b1b1b';X.lineWidth=2;X.stroke();
+ const f=o.f||-1;O(-4+f*3,-11,2.4,'#fff');O(4+f*3,-11,2.4,'#fff');O(-4+f*4,-11,1.2,'#111');O(4+f*4,-11,1.2,'#111');X.restore()};
+const flag=(x,y,on,c)=>{PL([[x,y],[x,y-36]],'fg',2);P([[x,y-36],[x+18,y-30],[x,y-24]],on?(c||'g'):'dim')};
+const coin=(x,y,t=0)=>{const w=Math.abs(Math.cos(t*4))*7+1;X.beginPath();X.ellipse(x,y,w,8,0,0,Math.PI*2);X.fillStyle='#f5c400';X.fill();X.strokeStyle='#b38800';X.lineWidth=1.5;X.stroke()};
+const LN=[[4,4,632,144],[4,152,632,144]];
+const lane=(i,on,title,fn)=>{const [x,y,w,h]=LN[i];X.save();X.beginPath();X.roundRect(x,y,w,h,10);X.clip();R(x,y,w,h,'soft',{r:10});X.translate(x,y);fn(w,h);X.restore();R(x,y,w,h,null,{r:10,s:on?'ac':'line',lw:on?2:1.5});Tag(x+12,y+18,title,on?{z:11}:{z:11,f:'dim',c:'#000'})};
+const ground=(y,x0=0,x1=632,c='fg')=>{R(x0,y,x1-x0,6,c,{r:2})};
+const PSys=()=>{const A=[];return{burst(x,y,n,c,sp=180){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=sp*(.4+Math.random()*.8);A.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,l:.5,c})}},draw(dt){for(let i=A.length-1;i>=0;i--){const p=A[i];p.l-=dt;p.vy+=500*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.l<=0){A.splice(i,1);continue}X.globalAlpha=Math.min(1,p.l*3);R(p.x-2.5,p.y-2.5,5,5,p.c,{r:1})}X.globalAlpha=1}}};
+const bar=(x,y,w,h,v,c='r',bg='line')=>{R(x,y,w,h,bg,{r:h/2});if(v>0)R(x,y,Math.max(h,w*clamp(v,0,1)),h,c,{r:h/2})};
+const key=(x,y,s,on)=>{const w=Math.max(26,TW(s,11,700)+14);R(x-w/2,y-11,w,22,on?'fg':'bg',{r:5,s:'fg',lw:1.5});Tx(x,y+.5,s,{a:'center',z:11,w:700,c:on?'bg':'fg'})};
+
+cap('急停时：上面整个身体瞬间停住，下面身体往前多冲一点再弹回，头上的笔帽带子还在晃','On a sudden stop: top freezes instantly, bottom overshoots and springs back while the cap strap keeps swinging');
+function draw(t){const l=t%2.4;[0,1].forEach(i=>lane(i,i==1,i?T('有跟随动作','With follow-through'):T('没有跟随动作','No follow-through'),(w,h)=>{ground(110);R(420,60,8,50,'dim',{r:2});
+ const k=clamp(l/.8,0,1),x0=lerp(80,380,k);let x=x0,r=0;if(l>.8&&i){const u=l-.8;x=380+Math.sin(u*14)*14*Math.exp(-u*5);r=Math.sin(u*14)*.25*Math.exp(-u*4)}
+ marky(x,110,{s:1.2,f:1,r});if(i&&l>.8){const u=l-.8,a=Math.sin(u*10)*.9*Math.exp(-u*2.5);X.save();X.translate(x-10,58);X.rotate(a);R(-2,0,4,22,'ac',{r:2});X.restore()}}))}
+
+loadCol();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',loadCol);addEventListener('resize',fit);fit();
+const loop=ts=>{const dt=Math.min(.05,(ts-(last||ts))/1000)*SPD;last=ts;t+=dt;X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,cv.width,cv.height);X.setTransform(...BASE);X.save();draw(t,dt);X.restore();requestAnimationFrame(loop)};requestAnimationFrame(loop);
+</script></body></html>

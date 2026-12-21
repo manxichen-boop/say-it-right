@@ -10,12 +10,12 @@ button{padding:8px 16px;border:0;border-radius:8px;cursor:pointer;background:var
 .modal{background:var(--card);padding:20px;border-radius:12px;width:260px;box-shadow:0 10px 40px #0005}
 .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
 </style></head><body>
-<button class="danger" id="open">删除 / Delete</button>
+<button class="danger" id="open"><t z="删除" e="Delete"></t></button>
 <div class="backdrop" id="bd"><div class="modal" role="dialog" aria-modal="true">
-<strong>确定删除？ / Delete this item?</strong>
-<div class="row"><button id="c">取消</button><button class="danger" id="d">删除</button></div>
+<strong><t z="确定删除？" e="Delete this item?"></t></strong>
+<div class="row"><button id="c"><t z="取消" e="Cancel"></t></button><button class="danger" id="d"><t z="删除" e="Delete"></t></button></div>
 </div></div>
-<script>
+<script>const L=new URLSearchParams(location.search).get('lang')==='en',T=(z,e)=>L?e:z;document.documentElement.lang=L?'en':'zh';document.querySelectorAll('t').forEach(x=>x.textContent=T(x.getAttribute('z'),x.getAttribute('e')));
 const bd=document.getElementById('bd'),close=()=>bd.classList.remove('open');
 document.getElementById('open').onclick=()=>bd.classList.add('open');
 document.getElementById('c').onclick=close;document.getElementById('d').onclick=close;
