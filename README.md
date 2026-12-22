@@ -1,150 +1,159 @@
 <div align="center">
 
-<img src="docs/readme/banner-zh.png" alt="Say It Right · 行业黑话图鉴" width="100%">
+<img src="docs/readme/banner-en.png" alt="Say It Right · Industry Jargon, Explained" width="100%">
 
-### 你不是不会做，只是不知道它叫什么。
+### You can build it. You just don't know what it's called.
 
-把行业黑话翻成大白话，配一个能看能玩的 demo，再给一句能直接丢给 AI 的 prompt。
+In the AI era, what you are missing is rarely knowledge. It is the right word. If you can describe what you want, you can make it.
 
-[![English](https://img.shields.io/badge/English-README-555?style=for-the-badge)](README.en.md)
-[![中文](https://img.shields.io/badge/中文-当前-ffd60a?style=for-the-badge&labelColor=111)](README.md)
+Here is industry jargon in plain words, with a demo you can watch or poke, and a prompt you can hand straight to your AI.
 
-[![在线访问](https://img.shields.io/badge/在线访问-manxichen--boop.github.io-111?style=flat-square&logo=githubpages&logoColor=white)](https://manxichen-boop.github.io/say-it-right/)
-[![词条](https://img.shields.io/badge/词条-194-ffd60a?style=flat-square&labelColor=111)](#️-领域)
-[![领域](https://img.shields.io/badge/领域-4%20上线%20·%206%20招募中-ffd60a?style=flat-square&labelColor=111)](#️-领域)
+[![English](https://img.shields.io/badge/English-current-ffd60a?style=for-the-badge&labelColor=111)](README.md)
+[![中文](https://img.shields.io/badge/中文-README-555?style=for-the-badge)](README.zh-CN.md)
+
+[![Live site](https://img.shields.io/badge/Live-manxichen--boop.github.io-111?style=flat-square&logo=githubpages&logoColor=white)](https://manxichen-boop.github.io/say-it-right/)
+[![Terms](https://img.shields.io/badge/terms-194-ffd60a?style=flat-square&labelColor=111)](#️-domains)
+[![Domains](https://img.shields.io/badge/domains-4%20live%20·%206%20to%20write-ffd60a?style=flat-square&labelColor=111)](#️-domains)
 [![Astro](https://img.shields.io/badge/Astro-5-ff5d01?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
-[![代码 MIT](https://img.shields.io/badge/代码-MIT-blue?style=flat-square)](#-license)
-[![内容 CC BY-SA 4.0](https://img.shields.io/badge/内容-CC%20BY--SA%204.0-lightgrey?style=flat-square)](#-license)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](#-一起来写)
+[![Code MIT](https://img.shields.io/badge/code-MIT-blue?style=flat-square)](#-license)
+[![Content CC BY-SA 4.0](https://img.shields.io/badge/content-CC%20BY--SA%204.0-lightgrey?style=flat-square)](#-license)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](#-write-with-us)
 
-[动态](#-动态) · [特点](#-特点) · [看看长什么样](#-看看长什么样) · [领域](#️-领域) · [认领领域](#-认领一个领域) · [一起来写](#-一起来写) · [本地运行](#-本地运行) · [路线图](#️-路线图)
+[News](#-news) · [Features](#-features) · [Tour](#-a-quick-tour) · [Domains](#️-domains) · [Start a domain](#-start-a-domain) · [Write with us](#-write-with-us) · [Run locally](#-run-locally) · [Roadmap](#️-roadmap)
 
 </div>
 
 ---
 
 > [!TIP]
-> **🙋 6 个领域正在招人。** 摄影剪辑、平面排版、音乐音频、编程开发、市场营销、3D 建模都还空着。你懂哪一行，就来当那一行的第一位作者，[看怎么认领 →](#-认领一个领域)
+> **💛 This is a passion project: open source, no company behind it, and nobody gets paid.** If you know a field well, pull requests are welcome. Polishing one sentence, fixing a mistake or adding a few terms all help. Photo & video editing, graphic design & type, music & audio, programming, marketing & advertising, and 3D modeling have no terms yet. [Want to start one? →](#-start-a-domain)
 
 <div align="center">
-  <a href="https://manxichen-boop.github.io/say-it-right/zh/"><img src="docs/readme/home-zh.png" alt="首页" width="92%"></a>
+  <a href="https://manxichen-boop.github.io/say-it-right/en/"><img src="docs/readme/home-en.png" alt="Home page" width="92%"></a>
 </div>
 
-## 📰 动态
+## 📰 News
 
-- **2026-12** 🚀 首发上线：4 个领域、194 个词条，每个词条都有 demo。
-- **2026-12** ☕ 吉祥物 Marky 登场：一只冒着热气、用字符画出来的茶杯，在游戏 demo 里替你跳、跑、挨打。
-- **2026-12** 🥊 9 个格斗手感词换上了原创像素小人：起手、收招、动作取消、判定框、顿帧、击退、连招、无敌帧、弹反，都能慢放着看。
+- **2026-12** 🚀 Launch: 4 domains, 194 terms, a demo for every single one.
+- **2026-12** ☕ Meet Marky, a steaming teacup drawn in characters. It jumps, dashes and takes hits for you in the game demos.
+- **2026-12** 🥊 Nine fighting-game words now star original pixel fighters: anticipation, follow-through, animation cancel, hitbox, hitstop, knockback, combo, i-frames and parry. Slow them down to see every phase.
 
-## ✨ 特点
+## ✨ Features
 
 | | |
 |---|---|
-| 🔎 **说不准也能搜到** | 模糊搜索，打"弹出来那个框"也能找到 Modal；中英文、别名都认。 |
-| 💬 **一句大白话** | 每个词先用一句话讲清楚它是什么，再讲什么时候用。 |
-| 🎮 **每个词都有 demo** | UI 词是能点的真组件；游戏、AI 绘图、产品词是清楚的动画图解。 |
-| 📋 **一键复制 prompt** | 附一句写好的提示词，复制给 Cursor、Claude、Midjourney 就能用。 |
-| ⚖️ **和近义词比一比** | Modal 和 Drawer、留存和活跃，到底差在哪，放在一起说。 |
-| 🌗 **中英双语 · 深浅色** | 每个词条都有中英两版，跟随系统深浅色。 |
+| 🔎 **Fuzzy search** | Type "that box that pops up" and still land on Modal. Aliases work in both languages. |
+| 💬 **One plain sentence** | Every term opens with what it is in everyday words, then when to use it. |
+| 🎮 **A demo for every term** | UI terms are real, clickable components. Game, AI-art and product terms are clear animated diagrams. |
+| 📋 **Copy-ready prompt** | A ready-made line you can paste into Cursor, Claude or Midjourney. |
+| ⚖️ **Compared with look-alikes** | Modal vs. Drawer, retention vs. engagement, side by side. |
+| 🌗 **Bilingual, light & dark** | Every term in English and Chinese, following your system theme. |
 
-## 📖 看看长什么样
+## 📖 A quick tour
 
 <details open>
-<summary><b>🔎 模糊搜索</b>：只记得个大概也行</summary>
+<summary><b>🔎 Fuzzy search</b>: a rough idea is enough</summary>
 <br>
-<img src="docs/readme/search-zh.png" alt="模糊搜索" width="100%">
+<img src="docs/readme/search-en.png" alt="Fuzzy search" width="100%">
 </details>
 
 <details>
-<summary><b>📄 词条页</b>：解释、demo、prompt、近义词对比</summary>
+<summary><b>📄 Term page</b>: explanation, demo, prompt, comparisons</summary>
 <br>
-<img src="docs/readme/term-zh.png" alt="词条页" width="100%">
+<img src="docs/readme/term-en.png" alt="Term page" width="100%">
 </details>
 
 <details>
-<summary><b>🎮 游戏 demo</b>：像素小人慢动作讲"顿帧"</summary>
+<summary><b>🎮 Game demo</b>: pixel fighters show hitstop in slow motion</summary>
 <br>
-<img src="docs/readme/game-zh.png" alt="游戏 demo" width="100%">
+<img src="docs/readme/game-en.png" alt="Game demo" width="100%">
 </details>
 
-## 🗂️ 领域
+## 🗂️ Domains
 
-| 领域 | 词条 | 状态 |
+| Domain | Terms | Status |
 |---|:-:|---|
-| 🖥️ 网页 / UI 设计 | 51 | ✅ 已上线 · 可交互 demo |
-| 🎮 游戏 | 57 | ✅ 已上线 · 动画 demo |
-| 🎨 AI 绘图 / 视频 | 45 | ✅ 已上线 · 动画 demo |
-| 📈 产品 / 商业 | 41 | ✅ 已上线 · 动画 demo |
-| 📷 摄影与视频剪辑 | – | 🙋 招募中 |
-| 🔤 平面设计与排版 | – | 🙋 招募中 |
-| 🎵 音乐与音频 | – | 🙋 招募中 |
-| 💻 编程开发 | – | 🙋 招募中 |
-| 📣 市场营销与广告 | – | 🙋 招募中 |
-| 🧊 3D 与建模 | – | 🙋 招募中 |
-| ➕ 你熟悉的其他行业 | – | [来开一个](#-认领一个领域) |
+| 🖥️ Web & UI Design | 51 | ✅ Live · interactive demos |
+| 🎮 Games | 57 | ✅ Live · animated demos |
+| 🎨 AI Image & Video | 45 | ✅ Live · animated demos |
+| 📈 Product & Business | 41 | ✅ Live · animated demos |
+| 📷 Photo & Video Editing | – | 🌱 Not started, contributions welcome |
+| 🔤 Graphic Design & Typography | – | 🌱 Not started, contributions welcome |
+| 🎵 Music & Audio | – | 🌱 Not started, contributions welcome |
+| 💻 Programming | – | 🌱 Not started, contributions welcome |
+| 📣 Marketing & Advertising | – | 🌱 Not started, contributions welcome |
+| 🧊 3D & Modeling | – | 🌱 Not started, contributions welcome |
+| ➕ Your own field | – | [Start one](#-start-a-domain) |
 
-## 🙋 认领一个领域
+## 🌱 Start a domain
 
-1. **开 issue 占个坑**：用「认领领域」模板，写上领域名和你打算先写的 5～10 个词，避免和别人撞车。
-2. **注册领域**：在 `src/content.config.ts` 的 `domain` 列表里加上领域 key（比如 `photo`），再在 `src/domains.ts` 里补它的中英文名和分类。
-3. **先写最常用的 5～10 个词**：每个词一个文件夹，格式见下面「一起来写」。
-4. **`npm run check` 通过后提 PR**：合并后你就是这个领域的维护者，README 里会写上你的名字。
+Do it for fun, and write as much or as little as you like. No assignments, no deadlines.
+
+1. **Open an issue to say hi**, using the "New domain" template. Name the domain and the first 5–10 terms you have in mind, so nobody writes the same thing twice.
+2. **Register the domain**: add its key (e.g. `photo`) to the `domain` list in `src/content.config.ts`, then give it English and Chinese names and categories in `src/domains.ts`.
+3. **Write the 5–10 most common terms first**, one folder per term (see below).
+4. **Open a PR once `npm run check` passes.** After it merges, you show up in the contributors list below.
 
 > [!NOTE]
-> 内容必须是你自己的话。可以参考别的词典看看"该收哪些词"，但解释、图片、prompt 都不要照搬。
+> Write everything in your own words. Other glossaries are fine as a checklist of which terms to cover, but never copy their explanations, images or prompts.
 
-## 🤝 一起来写
+## 🤝 Write with us
 
-**每个词条就是一个文件夹**，不需要懂前端：
+**The easiest way to help is polishing.** If an explanation is off, sounds stiff, or its prompt does not work well, edit that term and open a PR. No need to ask first.
+
+To add a new term:
+
+**Each term is one folder.** No front-end skills needed:
 
 ```
 src/content/terms/ui/modal/
-├── index.md     ← 术语、别名、一句话解释、prompt、中文正文
-├── en.md        ← 英文正文
-└── demo.html    ← 单文件 demo（可交互组件或动画图解）
+├── index.md     ← term, aliases, one-liner, prompt, Chinese body
+├── en.md        ← English body
+└── demo.html    ← single-file demo (interactive component or animated diagram)
 ```
 
-1. Fork 仓库，复制一个已有词条文件夹改一改
+1. Fork the repo and copy an existing term folder
 2. `npm install && npm run check`
-3. 提 PR
+3. Open a PR
 
 <details>
-<summary><b>🤖 让 AI 帮你写？复制这段给它</b></summary>
+<summary><b>🤖 Using an AI to help? Paste this</b></summary>
 
 ```text
-请阅读这个仓库的 AGENTS.md 和 DESIGN.md，然后在 src/content/terms/<领域>/<词条英文 slug>/
-下新建一个词条：index.md（中文）、en.md（英文）和 demo.html（单文件 demo）。
-解释用你自己的话，先一句大白话，再讲什么时候用、和哪个近义词容易混。
-写完运行 npm run check，确保通过。
+Read AGENTS.md and DESIGN.md in this repo, then add a new term under
+src/content/terms/<domain>/<term-slug>/: index.md (Chinese), en.md (English)
+and demo.html (single-file demo). Explain it in your own words: one plain
+sentence first, then when to use it and which look-alike it gets confused with.
+Finish by running npm run check and make sure it passes.
 ```
 
 </details>
 
-## 🚀 本地运行
+## 🚀 Run locally
 
 ```bash
 git clone https://github.com/manxichen-boop/say-it-right.git
 cd say-it-right
 npm install
-npm run dev     # http://localhost:4321/say-it-right/  （默认英文 /en/，中文 /zh/）
-npm run check   # 校验所有词条并完整构建一次
+npm run dev     # http://localhost:4321/say-it-right/  (English at /en/, Chinese at /zh/)
+npm run check   # validate every term and run a full build
 ```
 
-## 🗺️ 路线图
+## 🗺️ Roadmap
 
-- [x] 4 个首发领域、194 个词条，全部配 demo
-- [x] 模糊搜索、首访引导、中英双语
-- [x] 吉祥物 Marky
-- [x] 游戏领域的像素格斗场景
-- [ ] 6 个招募中的领域各有第一批词条
-- [ ] 长期目标：10 个领域
+- [x] 4 launch domains, 194 terms, every one with a demo
+- [x] Fuzzy search, first-visit tour, English and Chinese
+- [x] Marky the mascot
+- [x] Pixel fighting stage for the game domain
+- [ ] A first batch of terms for each of the other 6 domains
+- [ ] Long term: 10 domains
 
-## 🌟 贡献者
+## 🌟 Contributors
 
 <div align="center">
 
 <a href="https://github.com/manxichen-boop/say-it-right/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=manxichen-boop/say-it-right" alt="贡献者">
+  <img src="https://contrib.rocks/image?repo=manxichen-boop/say-it-right" alt="Contributors">
 </a>
 
 <br><br>
@@ -160,8 +169,8 @@ npm run check   # 校验所有词条并完整构建一次
 
 ## 📄 License
 
-代码采用 [MIT](LICENSE)，词条内容采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。
+Code under [MIT](LICENSE). Term content under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 <div align="center">
-<sub>看懂了就点个 ⭐，让下一个"不知道它叫什么"的人也能找到这里。</sub>
+<sub>If it helped, leave a ⭐ so the next person who "can't name it" finds this too.</sub>
 </div>

@@ -1,7 +1,7 @@
-name: 认领领域 / Claim a domain
-description: 认领一个"招募中"的领域，或提议一个新领域 / Claim an open domain or propose a new one
-title: "[认领领域 / Claim] "
-labels: ["domain-claim"]
+name: 新领域 / New domain
+description: 想写一个还没有词条的领域？先在这里说一声 / Want to write a domain that has no terms yet? Say hi here first
+title: "[新领域 / New domain] "
+labels: ["new-domain"]
 body:
   - type: input
     id: domain
