@@ -1,12 +1,15 @@
 ---
 // 设计规范参考 VoltAgent/awesome-design-md 的 Mintlify DESIGN.md（MIT）：
 // Inter + Geist Mono，黑白为主；强调色改为荧光笔黄，只用于高光、强调按钮和选中态，按钮一律胶囊形，卡片 12px 圆角 + 1px 细线
-import { t, href, REPO, type Lang } from '../i18n';
+import { t, href, base, REPO, type Lang } from '../i18n';
 import { allTerms, slugOf, pick } from '../lib/terms';
 interface Props { lang: Lang; title?: string; desc?: string; path?: string; wide?: boolean }
 const { lang, title, desc, path = '' } = Astro.props;
 const s = t(lang);
 const other: Lang = lang === 'zh' ? 'en' : 'zh';
+const BASE = base + '/';
+const ogImg = new URL(BASE + 'og-' + lang + '.png', Astro.site).href;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const fullTitle = title ? `${title} · Say It Right` : `Say It Right · ${s.tagline}`;
 
 // 搜索索引：两种语言的名字、别名、解释、大白话短语都参与匹配
@@ -34,6 +37,19 @@ const ui = { mk: marky(11, 'puzzled'), noMatch: s.noMatch, addIt: s.addIt, repo:
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   <meta name="description" content={desc ?? s.sub} />
+  <link rel="icon" href={BASE + 'favicon.svg'} type="image/svg+xml" />
+  <link rel="apple-touch-icon" href={BASE + 'apple-touch-icon.png'} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Say It Right" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={desc ?? s.sub} />
+  <meta property="og:url" content={pageUrl} />
+  <meta property="og:image" content={ogImg} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content={ogImg} />
   <link rel="alternate" hreflang={other} href={href(other, path)} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

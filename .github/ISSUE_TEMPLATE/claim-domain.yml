@@ -1,0 +1,36 @@
+name: 认领领域 / Claim a domain
+description: 认领一个"招募中"的领域，或提议一个新领域 / Claim an open domain or propose a new one
+title: "[认领领域 / Claim] "
+labels: ["domain-claim"]
+body:
+  - type: input
+    id: domain
+    attributes:
+      label: 领域 / Domain
+      description: 例如 摄影与视频剪辑 / e.g. Photo & Video Editing
+    validations:
+      required: true
+  - type: input
+    id: key
+    attributes:
+      label: 领域 key / Domain key
+      description: 小写英文，用在文件夹名里 / lowercase, used in folder names (e.g. photo)
+    validations:
+      required: true
+  - type: textarea
+    id: terms
+    attributes:
+      label: 第一批词条 / First terms
+      description: 先列 5～10 个最常用的词 / List the 5–10 most common terms you plan to write
+      placeholder: |
+        - 景深 / Depth of field
+        - 跳切 / Jump cut
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: 确认 / Confirm
+      options:
+        - label: 解释、图片和 prompt 都会用我自己的话写，不照搬其他词典 / I'll write explanations, images and prompts myself, not copy other glossaries
+          required: true
