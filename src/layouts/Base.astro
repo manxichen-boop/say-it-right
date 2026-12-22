@@ -153,8 +153,8 @@ const ui = { mk: marky(11, 'puzzled'), noMatch: s.noMatch, addIt: s.addIt, repo:
     .mark.draw{animation:draw .6s cubic-bezier(.3,.7,.2,1) both}
     @keyframes draw{from{background-size:0% 100%}}
     .drop .none{padding:12px;margin:0;font-size:14px;color:var(--steel);display:flex;gap:12px;align-items:center}.drop .none p{margin:0}.drop .none .marky{flex:none}
-    .marky{margin:0;font:700 1em/1.15 var(--mono);color:light-dark(#b38600,#ffd60a);white-space:pre}.marky .mk-k,.marky .mk-f{color:var(--ink);font-weight:700}.marky i{font-style:normal}.marky .mk-f{position:relative}.marky .mk-c{position:absolute;left:0;top:0;opacity:0;animation:mk-c 4s steps(1) infinite}.marky .mk-o{animation:mk-o 4s steps(1) infinite}@keyframes mk-o{0%{opacity:1}96%{opacity:0}99%{opacity:1}}@keyframes mk-c{0%{opacity:0}96%{opacity:1}99%{opacity:0}}
-    @media (prefers-reduced-motion:reduce){.marky .mk-o,.marky .mk-c{animation:none}}
+    .marky{margin:0;font:700 1em/1.15 var(--mono);color:light-dark(#b38600,#ffd60a);white-space:pre}.marky .mk-f{color:var(--ink);font-weight:700}.marky .mk-s{display:inline-block;animation:mk-s 1.6s steps(1) infinite}@keyframes mk-s{50%{transform:translateX(1ch)}}.marky i{font-style:normal}.marky .mk-f{position:relative}.marky .mk-c{position:absolute;left:0;top:0;opacity:0;animation:mk-c 4s steps(1) infinite}.marky .mk-o{animation:mk-o 4s steps(1) infinite}@keyframes mk-o{0%{opacity:1}96%{opacity:0}99%{opacity:1}}@keyframes mk-c{0%{opacity:0}96%{opacity:1}99%{opacity:0}}
+    @media (prefers-reduced-motion:reduce){.marky .mk-o,.marky .mk-c,.marky .mk-s{animation:none}}
     .drop .none a{display:inline;padding:0;text-decoration:underline}
     /* ===== ASCII 字符画元素（见 DESIGN.md「ASCII 字符画」）===== */
     .brand::after{content:"_";font:500 16px var(--mono);color:var(--steel);margin-left:2px;animation:blink 1.1s steps(1) infinite}

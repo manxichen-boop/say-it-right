@@ -35,8 +35,6 @@ const weights = [900, 250, 700, 300, 1000, 200, 800, 400];
 const glyphs = ['★', '♥', '✓', '→', '#', '§', '×', '↵', '⌘', '&', '›', '⇧'];
 let n = 0;
 // 首屏的字符画大标题（FIGlet standard 字体生成）
-import { marky } from '../../marky';
-const heroMk = marky(16, 'happy', 'Marky');
 const banner = [
   ' ____                ___ _     ____  _       _     _   ',
   '/ ___|  __ _ _   _  |_ _| |_  |  _ \\(_) __ _| |__ | |_ ',
@@ -104,7 +102,7 @@ let no = 0;
     .sheet::before{content:"";display:block;width:44px;height:5px;border-radius:9999px;background:var(--hairline);margin:0 auto}
     .row{display:flex;align-items:center;width:max-content;gap:.14em;font-size:clamp(40px,6.6vw,92px);line-height:.98;letter-spacing:-.02em;animation:slide var(--dur,80s) linear infinite}
     .row.rev{animation-direction:reverse}
-    .wall:hover .row,.row:focus-within{animation-play-state:paused}
+    .row:has(:focus-visible){animation-play-state:paused}
     @keyframes slide{to{translate:-50% 0}}
     .w{color:var(--c);text-decoration:none;font-weight:var(--wt);white-space:nowrap;transition:font-weight .35s}
     .w:hover,.w:focus-visible{font-weight:1000}
@@ -127,7 +125,7 @@ let no = 0;
     .list b{display:block;font-size:18px;font-weight:600;color:var(--ink);line-height:1.4}
     .list i{display:block;font-style:normal;font-size:13px;color:var(--stone);margin-top:2px}
     /* ===== ASCII 字符画元素 ===== */
-    .brow{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.5vw,18px);margin:0 auto 20px}.brow .banner{margin:0}.hero-mk{flex:none;animation:mk-bob 2.4s ease-in-out infinite}.hero-mk :global(.marky){font-size:clamp(10px,1.6vw,16px)}@keyframes mk-bob{50%{transform:translateY(-6px)}}@media (prefers-reduced-motion:reduce){.hero-mk{animation:none}}
+    .brow{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.5vw,18px);margin:0 auto 20px}.brow .banner{margin:0}
     .banner{margin:0 auto 20px;width:max-content;max-width:100%;overflow:hidden;font:500 clamp(6px,1.3vw,14px)/1.08 var(--mono);color:var(--ink);text-align:left;user-select:none}
     .panel{counter-reset:dom}
     .dom-name::before{counter-increment:dom;content:"[0" counter(dom) "] ";font:500 .5em var(--mono);color:var(--stone);vertical-align:.35em}
@@ -165,7 +163,7 @@ let no = 0;
     </div></div>
     <div class="hero">
       <div class="hero-in">
-        <div class="brow"><pre class="banner" id="banner" aria-hidden="true">{banner}</pre><div class="hero-mk" set:html={heroMk} /></div>
+        <div class="brow"><pre class="banner" id="banner" aria-hidden="true">{banner}</pre></div>
         <h1>{s.heroTitle}</h1>
         <p class="hero-sub" id="hero-sub">{s.heroSub}</p>
         <div class="hfind" id="hfind" role="search">

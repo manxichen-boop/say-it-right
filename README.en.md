@@ -33,8 +33,8 @@ Industry jargon in plain words, a demo you can watch or poke, and a prompt you c
 ## 📰 News
 
 - **2026-12** 🚀 Launch: 4 domains, 194 terms, a demo for every single one.
-- **2026-12** ✏️ Meet Marky, a capped highlighter drawn in characters. It jumps, dashes and takes hits for you in the game demos.
-- **Coming up** 🥊 A minimal three.js fighting stage, so game-feel words like anticipation, hitstop and i-frames can be shown side by side.
+- **2026-12** ☕ Meet Marky, a steaming teacup drawn in characters. It jumps, dashes and takes hits for you in the game demos.
+- **2026-12** 🥊 Nine fighting-game words now star original pixel fighters: anticipation, follow-through, animation cancel, hitbox, hitstop, knockback, combo, i-frames and parry. Slow them down to see every phase.
 
 ## ✨ Features
 
@@ -62,7 +62,7 @@ Industry jargon in plain words, a demo you can watch or poke, and a prompt you c
 </details>
 
 <details>
-<summary><b>🎮 Game demo</b>: starring Marky</summary>
+<summary><b>🎮 Game demo</b>: pixel fighters show hitstop in slow motion</summary>
 <br>
 <img src="docs/readme/game-en.png" alt="Game demo" width="100%">
 </details>
@@ -136,7 +136,7 @@ npm run check   # validate every term and run a full build
 - [x] 4 launch domains, 194 terms, every one with a demo
 - [x] Fuzzy search, first-visit tour, English and Chinese
 - [x] Marky the mascot
-- [ ] three.js fighting stage for the game domain
+- [x] Pixel fighting stage for the game domain
 - [ ] A first batch of terms for each of the 6 open domains
 - [ ] Long term: 10 domains
 

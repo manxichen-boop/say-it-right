@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<style>
+:root{color-scheme:light dark;--fg:light-dark(#141414,#efefef);--sub:light-dark(#6b6b6b,#a3a3a3);--soft:light-dark(#ececec,#2a2a2e);--ac:light-dark(#f5c400,#ffe14d)}
+*{box-sizing:border-box}body{margin:0;padding:8px 12px;color:var(--fg);font:13px/1.4 Inter,-apple-system,"PingFang SC","Noto Sans SC",system-ui,sans-serif}
+main{max-width:560px;margin:auto}#cap{margin:0 0 6px;color:var(--sub);text-align:center;font-size:12.5px;text-wrap:balance}
+#w{position:relative}canvas{display:block;width:100%;border-radius:10px;image-rendering:pixelated}
+#pop{position:absolute;top:5%;left:0;right:0;text-align:center;font-size:clamp(18px,5vw,28px);font-weight:900;line-height:1.1;color:#ffe14d;-webkit-text-stroke:5px #1b1b1b;paint-order:stroke fill}
+#r{display:flex;gap:6px;margin-top:8px;align-items:center}
+button{font:inherit;font-weight:600;font-size:12px;height:28px;padding:0 12px;border:0;border-radius:99px;background:var(--soft);color:var(--fg);cursor:pointer;white-space:nowrap}
+button[aria-pressed=true]{background:var(--ac);color:#111}button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+#bar{position:relative;flex:1;height:28px;border-radius:8px;background:var(--soft);overflow:hidden}
+#bar div{position:absolute;top:0;bottom:0;padding:0 2px;font-size:11px;text-align:center;text-overflow:ellipsis;line-height:28px;white-space:nowrap;overflow:hidden;color:#141414;background:#c9c9c9;border-right:1px solid #fff8}
+#bar .h{background:var(--ac);font-weight:700}#bar i{position:absolute;top:0;bottom:0;width:2px;background:var(--fg)}
+@media(max-width:480px){#r{flex-wrap:wrap}#bar{flex:0 0 100%;order:-1}}
+</style></head><body><main><p id="cap"><t z="{{ZH}}" e="{{EN}}"></t></p>
+<div id="w"><canvas id="s" width="220" height="92" role="img"></canvas><b id="pop"></b></div>
+<div id="r"><button id="play"></button><button id="slow" aria-pressed="false"><t z="慢放" e="Slow"></t></button><div id="bar" aria-hidden="true"></div></div></main>
+<script>
+const L=new URLSearchParams(location.search).get('lang')==='en',T=(z,e)=>L?e:z;document.documentElement.lang=L?'en':'zh';document.querySelectorAll('t').forEach(x=>x.textContent=T(x.getAttribute('z'),x.getAttribute('e')));
+// 原创像素素体：图里只存一个黄色小人，紫色和受击闪白在载入时换色得到
+const M=/*M*/0,PUR=/*PUR*/0,$=i=>document.getElementById(i),img={},FW=120,FH=84;
+const REACH={jab:[41,53],hook:[37,51],straight:[41,51],back:[41,55],kick:[38,57]};
+const dur=(c,a,b,k)=>M.ms[c].slice(a,b+1).reduce((x,y)=>x+y,0)*k;
+// 一段动作：开始时间、动作、起止帧、位移起止、速度倍数（2 = 慢一倍）
+const A=(t,c,a=0,b=M.ms[c].length-1,d0=0,d1=d0,k=1)=>({t,c,a,b,d0,d1,k,end:t+dur(c,a,b,k)});
+const walk=(t,ms,d0,d1)=>({t,c:'guard',walk:1,d0,d1,end:t+ms});
+const D=/*D*/0,stop=D.stop||0,N=D.L+stop,h0=D.hits[0].t,b0=D.ph[0][0]-60,bw=D.ph.at(-1)[1]+60-b0;   // 时间条只画动作那一段，前后待机不画
+let now=0,play=!matchMedia('(prefers-reduced-motion:reduce)').matches,sp=1,last=0;
+const sim=t=>stop&&t>h0?Math.max(h0,t-stop):t;   // 顿帧：时间照走，画面停住
+function at(list,t){let s=null;for(const a of list)if(t>=a.t)s=a;const loop=M.clips.guard[Math.floor(t/110)%6];if(!s)return{f:loop,dx:0};
+ const u=Math.min(1,(t-s.t)/(s.end-s.t)),dx=Math.round(s.d0+(s.d1-s.d0)*(1-(1-u)**2));if(u>=1||s.walk)return{f:loop,dx};
+ let r=(t-s.t)/s.k,i=s.a;while(i<s.b&&r>=M.ms[s.c][i])r-=M.ms[s.c][i++];return{f:M.clips[s.c][i],dx,c:s.c,i}}
+const c=$('s').getContext('2d'),W=220,F=94;
+function man(k,f,x,flip,a=1){c.save();c.globalAlpha=a;c.translate(x,F);if(flip)c.scale(-1,1);c.drawImage(img[k],f%8*FW,Math.floor(f/8)*FH,FW,FH,-60,1-FH,FW,FH);c.restore()}
+function box(col,x,y,w,h){c.fillStyle=col;c.fillRect(x,y,w,h)}
+function scene(){box('#8fd6cb',0,0,W,80);box('#a9e3d8',0,0,W,24);
+ for(let x=-6;x<W;x+=58){box('#5fb3aa',x,6,50,54);box('#c9f1e6',x+3,9,44,48);box('#5fb3aa',x+24,9,2,48);box('#5fb3aa',x+3,32,44,2)}
+ box('#4a968f',0,64,W,4);box('#6cbdb3',0,68,W,12);box('#a85a3c',0,80,W,20);box('#d98a5b',0,81,W,19);
+ for(let y=87,i=0;y<100;y+=7,i++){box('#bd7047',0,y,W,1);for(let x=i%2*30+10;x<W;x+=60)box('#bd7047',x,y-6,1,6)}}
+function star(x,y,r,a,b){for(let i=-r;i<=r;i++){const n=Math.abs(i),w=n<r/3?3:1;box(a,x+i,y-(w>>1),1,w);box(a,x-(w>>1),y+i,w,1);if(n<r*.65){box(b,x+i,y+i,1,1);box(b,x+i,y-i,1,1)}}}
+function rect(x,y,w,h,s,f){box(f,x,y,w,h);box(s,x,y,w,1);box(s,x,y+h-1,w,1);box(s,x,y,1,h);box(s,x+w-1,y,1,h)}
+function draw(){c.setTransform(1,0,0,1,0,-8);
+ const t=sim(now),p=at(D.p,t),o=at(D.o,t),px=86+p.dx,ox=134+o.dx;scene();
+ for(const x of[px,ox]){box('rgba(70,25,20,.3)',x-17,F-1,34,3);box('rgba(70,25,20,.3)',x-13,F-2,26,5)}
+ let hit=0;for(const h of D.hits)if(!h.miss&&!h.parry&&t>=h.t&&now-h.t-(t>h.t?stop:0)<50)hit=1;
+ if(D.ghost&&t>=D.ghost.t&&t<D.ghost.end)man('y',at([D.ghost],t).f,px,0,.3);
+ man(hit?'w':'p',o.f,ox,1);man('y',p.f,px,0,D.inv&&t>=D.inv[0]&&t<D.inv[1]?.4:1);
+ if(D.box){for(const x of[px,ox])rect(x-11,F-65,22,65,'#1d5fd0','rgba(40,110,230,.25)');if(p.c==='jab'&&(p.i===3||p.i===4))rect(px+31,F-61,14,14,'#e0182d','rgba(255,40,60,.35)')}
+ let say='';for(const h of D.hits){const g=now-h.t-(h!==D.hits[0]?stop:0);if(g<0||g>420)continue;const[r,y]=REACH[h.m],x=h.by==='o'?ox-r:px+r-(p.c===h.m?0:2);
+  if(!h.miss&&g<(h.big?160:110))star(h.x??=x,F-y,(h.big?11:8)-Math.floor(g/40)*2,h.parry?'#1583c4':'#f0501e',h.parry?'#bff2ff':'#ffd84d');if(h.n)say=h.n}
+ $('pop').textContent=say;$('head').style.left=Math.max(0,Math.min(99.5,(now-b0)/bw*100))+'%'}
+const label=()=>$('play').textContent=play?T('暂停','Pause'):T('播放','Play');
+$('play').onclick=()=>{play=!play;label()};
+$('slow').onclick=()=>{sp=sp===1?.25:1;$('slow').setAttribute('aria-pressed',sp!==1)};
+$('s').setAttribute('aria-label',$('cap').textContent);
+$('bar').innerHTML=D.ph.map(([a,b,t,h])=>`<div class="${h?'h':''}" style="left:${(a-b0)/bw*100}%;width:${(b-a)/bw*100}%">${t}</div>`).join('')+'<i id="head"></i>';
+function tick(t){const d=Math.min(100,t-last);last=t;if(play){now+=d*sp;if(now>=N)now=0;draw()}requestAnimationFrame(tick)}
+const src=new Image();src.onload=()=>{const mk=f=>{const v=document.createElement('canvas'),x=v.getContext('2d');v.width=src.width;v.height=src.height;x.drawImage(src,0,0);const q=x.getImageData(0,0,v.width,v.height),z=q.data;for(let i=0;i<z.length;i+=4)if(z[i+3]){const n=[42,122,185,239,255].indexOf(z[i]),k=n===4&&z[i+2]>100?5:n,r=f(k);if(r)[z[i],z[i+1],z[i+2]]=r}x.putImageData(q,0,0);return v};
+ img.y=src;img.p=mk(k=>PUR[k]);img.w=mk(k=>k?[255,255,255]:0);if(!play)now=h0+30;label();draw();requestAnimationFrame(tick)};src.src='/*PNG*/';
+</script></body></html>

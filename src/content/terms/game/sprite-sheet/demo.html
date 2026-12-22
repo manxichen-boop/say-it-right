@@ -34,14 +34,16 @@ const seg=(opts,i0,fn)=>{const bs=opts.map(([z,e],i)=>btn(z,e,()=>pick(i)));cons
 const cap=(z,e)=>CAP.textContent=T(z,e);
 const slow=()=>tog('慢放','Slow-mo',false,v=>SPD=v?.3:1);
 
-const MK=[' ___  ','|###|]','|===|','|{F}|','|___|'],MKC=[1,1,1,0,0],MKF={idle:'°ω°',happy:'^ω^',blink:'-ω-',hurt:'x_x'};
+const MK=[' ~ ~ ~','_______','\\ {F} /)'," '---'",'======='],MKF={idle:'°ω°',happy:'^ω^',blink:'-ω-',hurt:'x_x'};
 const marky=(x,y,o={})=>{const s=o.s||1,sx=o.sx||1,sy=o.sy||1;X.save();X.translate(x,y);if(o.r)X.rotate(o.r);X.scale(s*sx,s*sy);X.globalAlpha=o.a??1;
- X.fillStyle='rgba(0,0,0,.18)';X.beginPath();X.ellipse(0,1,14,3,0,0,Math.PI*2);X.fill();
+ X.fillStyle='rgba(0,0,0,.18)';X.beginPath();X.ellipse(0,1,26,3,0,0,Math.PI*2);X.fill();
  const dk=matchMedia('(prefers-color-scheme: dark)').matches,bl=o.blink||((Date.now()/1000)%4<.12),fc=MKF[o.hurt?'hurt':o.happy?'happy':bl?'blink':'idle'];
- X.font='bold 12px Menlo,Consolas,"DejaVu Sans Mono",monospace';X.textBaseline='top';X.textAlign='left';const cw=X.measureText('M').width,lh=11,x0=-2.5*cw,y0=-MK.length*lh-1;
+ X.font='bold 12px Menlo,Consolas,"DejaVu Sans Mono",monospace';X.textBaseline='top';X.textAlign='left';const cw=X.measureText('M').width,lh=11,x0=-3.5*cw,y0=-MK.length*lh-1;
  const yel=o.hurt?C('r'):dk?'#ffd60a':'#c99a00',ink=o.hurt?C('r'):C('fg');
- MK.forEach((ln,r)=>{const t=ln.replace('{F}',fc);[...t].forEach((ch,i)=>{if(ch===' ')return;const face=r===3&&i>0&&i<4;const px=x0+i*cw,py=y0+r*lh;
-  if(o.flash){X.lineWidth=3;X.strokeStyle=C('fg');X.strokeText(ch,px,py);X.fillStyle='#fff'}else X.fillStyle=MKC[r]||face?ink:yel;X.fillText(ch,px,py)})});
+ const pap=dk?'#17171a':'#fff';X.fillStyle=pap;X.beginPath();X.moveTo(x0,y0+2*lh);X.lineTo(x0+7*cw,y0+2*lh);X.lineTo(x0+5.5*cw,y0+3.5*lh);X.lineTo(x0+1.5*cw,y0+3.5*lh);X.closePath();X.fill();X.lineJoin='round';
+ if(!o.flash){X.strokeStyle=pap;X.lineWidth=3;MK.forEach((ln,r)=>r&&X.strokeText(ln.replace('{F}',fc),x0,y0+r*lh))}
+ MK.forEach((ln,r)=>{const t=(r===0&&Date.now()%1600>800?'~ ~ ~':ln).replace('{F}',fc);[...t].forEach((ch,i)=>{if(ch===' ')return;const face=r===2&&i>1&&i<5;const px=x0+i*cw,py=y0+r*lh;
+  if(o.flash){X.lineWidth=3;X.strokeStyle=C('fg');X.strokeText(ch,px,py);X.fillStyle='#fff'}else X.fillStyle=face?ink:yel;X.fillText(ch,px,py)})});
  X.restore()};
 const slime=(x,y,o={})=>{const s=o.s||1,c=o.c||'#7a5af0';X.save();X.translate(x,y);X.scale(s*(o.sx||1),s*(o.sy||1));X.globalAlpha=o.a??1;X.fillStyle='rgba(0,0,0,.18)';X.beginPath();X.ellipse(0,1,15,3,0,0,Math.PI*2);X.fill();
  X.beginPath();X.moveTo(-16,0);X.bezierCurveTo(-16,-26,16,-26,16,0);X.closePath();X.fillStyle=o.flash?'#fff':c;X.fill();X.strokeStyle='#1b1b1b';X.lineWidth=2;X.stroke();
@@ -56,9 +58,9 @@ const bar=(x,y,w,h,v,c='r',bg='line')=>{R(x,y,w,h,bg,{r:h/2});if(v>0)R(x,y,Math.
 const key=(x,y,s,on)=>{const w=Math.max(26,TW(s,11,700)+14);R(x-w/2,y-11,w,22,on?'fg':'bg',{r:5,s:'fg',lw:1.5});Tx(x,y+.5,s,{a:'center',z:11,w:700,c:on?'bg':'fg'})};
 
 cap('一张大图里按格子排着所有动画帧，游戏一格格切出来按顺序播放，就是会动的角色','All the animation frames sit in a grid on one image; the game cuts them out cell by cell and plays them in order');
-const fr=(x,y,k,s=1)=>{const b=Math.sin(k/8*Math.PI*2);X.save();X.translate(x,y);X.scale(s,s);marky(0,0,{sy:1+b*.06,sx:1-b*.04,f:1});PL([[-6,-2],[-6-b*6,2]],'#1b1b1b',3);X.restore()};
-function draw(t){const k=Math.floor(t*10)%8;X.save();X.translate(30,40);R(0,0,8*44,90,'soft',{r:6});for(let i=0;i<8;i++){R(i*44,0,44,90,null,{r:0,s:'line',lw:1});fr(i*44+22,76,i,.9)}R(k*44,0,44,90,null,{r:2,s:'o',lw:3});Tx(0,-14,T('精灵图：8 帧排成一行','Sprite sheet: 8 frames in a row'),{z:12,c:'sub'});X.restore();
- Ar(30+k*44+22,136,470,170,'o',2);Card(430,150,150,130);fr(505,262,k,1.8);Tx(505,140,T('播放中：第 ','Playing frame ')+(k+1),{a:'center',z:12,w:700})}
+const fr=(x,y,k,s=1)=>{const b=Math.sin(k/8*Math.PI*2);X.save();X.translate(x,y);X.scale(s,s);marky(0,0,{sy:1+b*.06,sx:1-b*.04,f:1});PL([[-10,3],[-10-b*5,9]],'fg',3);PL([[10,3],[10+b*5,9]],'fg',3);X.restore()};
+function draw(t){const k=Math.floor(t*10)%8;X.save();X.translate(30,40);R(0,0,8*44,90,'soft',{r:6});for(let i=0;i<8;i++){R(i*44,0,44,90,null,{r:0,s:'line',lw:1});fr(i*44+22,72,i,.66)}R(k*44,0,44,90,null,{r:2,s:'o',lw:3});Tx(0,-14,T('精灵图：8 帧排成一行','Sprite sheet: 8 frames in a row'),{z:12,c:'sub'});X.restore();
+ Ar(30+k*44+22,136,470,170,'o',2);Card(430,150,150,130);fr(505,254,k,1.6);Tx(505,140,T('播放中：第 ','Playing frame ')+(k+1),{a:'center',z:12,w:700})}
 
 loadCol();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',loadCol);addEventListener('resize',fit);fit();
 const loop=ts=>{const dt=Math.min(.05,(ts-(last||ts))/1000)*SPD;last=ts;t+=dt;X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,cv.width,cv.height);X.setTransform(...BASE);X.save();draw(t,dt);X.restore();requestAnimationFrame(loop)};requestAnimationFrame(loop);
