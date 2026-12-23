@@ -76,6 +76,7 @@ phrases_en: ["popup that blocks the page", "dark overlay dialog"]
   ```
   HTML 里的文字写成 `<t z="删除" e="Delete"></t>`，脚本里的文字写成 `T('删除','Delete')`。不要写"删除 / Delete"这种中英混排。
 - demo 只演示这一个概念，越简单越好，要让外行一眼看懂（画真正的图形，不要用字符画）。游戏 demo 的主角用字符画的吉祥物 Marky，见 DESIGN.md。
+- 展示框高 340px，内容（包括点开后的弹层）要放得下，不能被裁掉。用 canvas 时，CSS 必须写 `width:100%;height:100%`，否则在高分屏（Retina）上会被放大一倍、只露出左上角。提交前用 2 倍屏幕密度看一眼。
 - GIF / 视频：自己录制或自己生成，≤ 2MB，不含任何商业游戏截图或受版权保护的角色。
 
 ## 6. 正文模板
